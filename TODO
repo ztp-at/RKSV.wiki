@@ -7,5 +7,5 @@ index:
 * Schlüsselverwaltung (Zertifikate und Public Keys, Key Stores, AES Keys, key_store.py and cert_extract.py)
 * Prüfen einzelner Rechnungen (Formate, verify_receipt.py, receipt_host.py)
 * Prüfen einfacher DEPs (offene und geschlossene Systeme, verschiedene Key Store Formate, verify.py)
-* Erweiterte DEP Prüfungen (Forsetzung, Verbund, Kassen in Verbund, States, verification_state.py, verify.py)
+* Erweiterte DEP Prüfungen (Forsetzung, Verbund, Kassen in Verbund, States, verification_state.py, verify.py, für Verbund Testdaten mit Nummernkreisen generieren)
 * Fehlerreferenz
