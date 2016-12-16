@@ -36,4 +36,16 @@ TODO
 QR-Codes lesen
 --------------
 
-TODO
+Mit dem Skript `img_decode.py` können QR-Codes aus Bildern gelesen werden.
+Die Datei [qr-receipt.png](trainingdata/receipts/qr-receipt.png) enthält
+eine Rechnung im QR-Code Format.
+
+Der Befehl
+
+	./img_decode.py qr-receipt.png
+
+findet und dekodiert den QR-Code und gibt den maschinenlesbaren Code aus:
+
+	_R1-AT100_CASHBOX-DEMO-1_CASHBOX-DEMO-1-Receipt-ID-13_2016-03-17T13:33:14_19,30_34,21_140,19_137,13_43,93_rwOkdXOMDZ4=_f805565eae6c6028_SARdRhRYXRY=_rsz1dFNUwSw/mWg9Y2CwZlLxxR/skSaQSo5htLU3NtyNuHURVcCoXAW/5usiKFcCmYwhK9gqnPok/RDuW4Y4ew==
+
+.
