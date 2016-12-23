@@ -13,7 +13,10 @@ DEPs ohne Signaturzertifikat
 
 Die Dateien [open_full.json](trainingdata/deps/open_full.json) und
 [closed_full.json](trainingdata/deps/closed_full.json) enthalten jeweils
-ein DEP für ein offenes bzw. geschlossenes System.
+ein DEP für ein offenes bzw. geschlossenes System. Hierbei werden die
+Felder `Signaturzertifikat` und `Zertifizierungsstellen` nicht verwendet
+und alle Belege unabhängig vom verwendeten Zertifikat bzw. Public Key in
+einer Belege-Gruppe zusammengefasst.
 
 Der verwendete AES Schlüssel findet sich in
 [base64AESKey.txt](trainingdata/keymat/base64AESKey.txt).
@@ -80,7 +83,7 @@ offenen System mit
 
 Das DEP in `closed_full.json` kann nun mit
 
-	./verify.py keyStore tdata/closed_store_ini tdata/closed_full.json
+	./verify.py keyStore tdata/closed_store.ini tdata/closed_full.json
 
 geprüft werden. Wie schon zuvor sollten keine Fehler auftreten. Bei obigem
 Befehl wurde das AES Key nicht übergeben. Das `verify.py` Skript überprüft
@@ -89,7 +92,65 @@ daher nicht den Umsatzzähler.
 DEPs mit Signaturzertifikat
 ---------------------------
 
-TODO: assemble ks for open/closed full DEP with certs
-TODO: verify
+Auch die Dateien
+[open_full_with_certs.json](trainingdata/deps/open_full_with_certs.json)
+und
+[closed_full_with_certs.json](trainingdata/deps/closed_full_with_certs.json)
+enthalten jeweils ein DEP für ein offenes bzw. geschlossenes System.
+Allerdings werden in `open_full_with_certs.json` die Felder
+`Signaturzertifikat` und `Zertifizierungsstellen` verwendet. Das DEP in
+`closed_full_with_certs.json` verwendet nur das Feld `Signaturzertifikat`.
+Belege werden nach dem verwendeten Zertifikat zusammengefasst, wobei die
+Reihenfolge der Belege trotzdem erhalten bleibt.
 
-TODO: use JSON and INI
+Es wird der gleiche AES Key wie im vorherigen Abschnitt verwendet.
+
+Im offenen System ist immer das jeweils letzte Zertifikat in
+`Zertifizierungsstellen` das selbe Zertifikat das schon in `open_full.json`
+verwendet wurde. Das `verify.py` Skript erwartet, dass zumindest eines der
+Zertifikate aus dieser Kette im Key Store vorhanden ist. Daher kann auch
+für dieses DEP der vorhin erstellte Key Store `open_store.ini` verwendet
+werden.
+
+Um sowohl Zertifikate als auch den AES Key in einer Datei zu speichern,
+kann das JSON Key Store Format verwendet werden. Der vorhandene
+`open_store.ini` Key Store kann mit
+
+	./key_store.py tdata/open_store.ini toJson tdata/base64AESKey.txt > tdata/open_store.json
+
+mit `base64AESKey.txt` kombiniert und in `open_store.json` abgelegt werden.
+
+Jetzt kann das `open_full_with_certs.json` einfach mit
+
+	./verify.py json tdata/open_store.json tdata/open_full_with_certs.json
+
+geprüft werden. Da beim JSON Key Store auch der AES Key enthalten ist, wird
+auch der Umsatzzähler geprüft.
+
+Bei geschlossenen Systemen wird, falls `Signaturzertifikat` verwendet wird,
+ein Zertifikat, das mit dem, dem gegebenen Public Key zugehörigen, Private
+Key signiert wurde, verwendet. Das Feld `Zertifizierungsstellen` bleibt
+leer. Die Zertifikate in `closed_full_with_certs.json` stimmen nicht mit
+jenen aus `open_store.ini` überein.
+
+Um die verwendeten Zertifikate in einem Key Store zu speichern, müssen sie
+zuerst mit
+
+	./cert_extract.py tdata/crts < tdata/closed_full_with_certs.json
+
+aus dem DEP extrahiert werden. Die Zertifikate werden in `tdata/crts` unter
+`<Seriennummer>.crt` abgespeichert.
+
+Jetzt können die Zertifikate wie folgt zu einem neuen Key Store hinzugefürt
+werden:
+
+	./key_store.py tdata/closed_store_certs.ini create
+	./key_store.py tdata/closed_store_certs.ini add tdata/crts/9c9dbd904f1940fda8fa6dffe4dd73b6.crt
+	./key_store.py tdata/closed_store_certs.ini add tdata/crts/9d90dc681a8148c28c33ff2dc156bd47.crt
+	./key_store.py tdata/closed_store_certs.ini add tdata/crts/fbde1d4f9de4b409a4132236dac3f5a.crt
+
+Mit
+
+	./verify.py keyStore tdata/closed_store_certs.ini tdata/closed_full_with_certs.json tdata/base64AESKey.txt
+
+kann nun auch das DEP in `closed_full_with_certs.json` geprüft werden.
