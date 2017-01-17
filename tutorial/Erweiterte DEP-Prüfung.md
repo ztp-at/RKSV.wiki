@@ -10,7 +10,20 @@ Prüfskripte unterstützen jedoch zwei weitere Anwendungsfälle:
 Registrierkassenverbund
 -----------------------
 
-TODO: Verordnung, Verkettung, eine ID, Nummernkreise etc.
+Im [Erlass zur Einzelaufzeichnungs-, Registrierkassen- und
+Belegerteilungspflicht](https://findok.bmf.gv.at/findok?execution=e100000s1&dokumentId=4b9801d0-c0c1-4d0a-b3ef-60a20743732f)
+vom 4. August 2016 wird der Registrierkassenverbund definiert. Hierbei
+handelt es sich um einen Zusammenschluss von Registrierkassen in einem
+geschlossenen Gesamtsystem. Alle Kassen in einem Verbund verwenden den
+selben AES Schlüssel und die selbe Kassen-ID. Allerdings, müssen die
+Belegnummern der Kassen aus getrennten Nummernkreisen sein. Der Startbeleg
+der ersten Kassa im Verbund wird wie bei gewöhnlichen Systemen mit der
+Kassen-ID verkettet. Die Startbelege jeder weiteren Kassa im Verbund werden
+mit dem Startbeleg der jeweils vorherigen Kassa verkettet.
+
+Mit den Prüfskripts können auch DEPs aus solchen Registrierkassenverbünden
+geprüft werden. Konkret werden die korrekte Verkettung der Startbelege und
+die Eindeutigkeit der Belegnummern überprüft.
 
 Zustandsspeicher
 ----------------
