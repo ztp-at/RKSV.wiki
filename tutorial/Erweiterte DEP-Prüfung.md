@@ -177,9 +177,138 @@ den Key Store verwendet werden.
 DEP Prüfung im Registrierkassenverbund
 --------------------------------------
 
-TODO
+In den Trainingsdaten stehen die DEPs eines Registrierkassenverbunds mit
+drei Kassen bereit:
+* [dep-export0.json](trainingdata/deps/cluster/dep-export0.json)
+* [dep-export1.json](trainingdata/deps/cluster/dep-export1.json)
+* [dep-export2.json](trainingdata/deps/cluster/dep-export2.json)
+
+Wird mit `verify.py` ein DEP mit dem `state` Keyword (und ohne `continue`)
+geprüft, so wird eine neue Kassa im ausgegebenen Zustandsspeicher angelegt.
+Die erste Kassa muss mit der Kassen-ID verkettet sein. Jede weitere wird
+mit dem Startbeleg der vorherigen verkettet. Für die DEP-Prüfung bedeutet
+das, dass das DEP einer Kassa im Verbund erst geprüft werden kann, wenn der
+Startbeleg der vorherigen erfasst wurde (z.B. durch Prüfung des DEP's).
+
+Wiederum davon ausgehend, dass alle relevanten Trainingsdaten in `tdata`
+liegen, können die drei DEPs des Verbunds wie folgt geprüft werden:
+
+	./verify.py state | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export2.json
+
+Der vom letzten `verify.py` Aufruf ausgegebene Zustandsspeicher sieht
+folgendermaßen aus:
+
+	{
+	  "cashRegisters": [
+	    {
+	      "needRestoreReceipt": false, 
+	      "lastTurnoverCounter": 1324168, 
+	      "lastReceiptJWS": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMF9DQVNIQk9YLURFTU8tMV9DQVNIQk9YLVZJUlQtMS1SZWNlaXB0LUlELTgxXzIwMTYtMDYtMDJUMTM6MTg6MjhfMCwwMF8wLDAwXzAsMDBfMCwwMF8wLDAwX3JXN0hod0U4eFVFPV9VOkFUVTEyMzQ1Njc4LUsxX2JPMDBDVjkxQlBzPQ.ltxSkpXA1KBZvYqv8I1G5TtyA0LaZEHQP9Evan9_LkHu3dDjkNtwThJ343tQ1NXc2QpdOkoCKVhtoYp3mD3Gig", 
+	      "startReceiptJWS": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMF9DQVNIQk9YLURFTU8tMV9DQVNIQk9YLVZJUlQtMS1SZWNlaXB0LUlELTFfMjAxNi0wMy0xMVQwMzo1NzowOF8wLDAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfYkYyelo5OFlVdHM9X1U6QVRVMTIzNDU2NzgtSzFfY2c4aE5VNWlodG89.DV7gGTqPWplISakjBPiMQXw4mON0tPulOB8z_k_IWWUVac1HeAdXcljGhc48dsPEBzch8rtbNCxiHchmVyph7Q"
+	    }, 
+	    {
+	      "needRestoreReceipt": false, 
+	      "lastTurnoverCounter": 1245862, 
+	      "lastReceiptJWS": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMF9DQVNIQk9YLURFTU8tMV9DQVNIQk9YLVZJUlQtMi1SZWNlaXB0LUlELTgwXzIwMTYtMDYtMDFUMTI6MTc6MjdfMCwwMF8wLDAwXzAsMDBfMCwwMF8wLDAwX0tmU3dIS204YlhvPV9VOkFUVTEyMzQ1Njc4LUswX0Z2TTkwRkdTUk9NPQ.qi3x2C4z4n0Qd-iii61DE3FpCmH0agHMeeiLajlVXwJ_ybJJVp7fFClw1w--YRf189cF8oYFXJWM0Fxq51W98A", 
+	      "startReceiptJWS": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMF9DQVNIQk9YLURFTU8tMV9DQVNIQk9YLVZJUlQtMi1SZWNlaXB0LUlELTFfMjAxNi0wMy0xMVQwMzo1NzowOF8wLDAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfMlpNS3YwVFNJL1U9X1U6QVRVMTIzNDU2NzgtSzBfMmxoOE9acEtsU1U9.PFqJ0igkdpWQLVFMBN7mQv-1oY66XHYVk1sDVX2kWjzVgtTTcX844UNWmwnu9aO4Daz81DNB4gMzBJUPXwEHzQ"
+	    }, 
+	    {
+	      "needRestoreReceipt": false, 
+	      "lastReceiptJWS": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMF9DQVNIQk9YLURFTU8tMV9DQVNIQk9YLVZJUlQtMy1SZWNlaXB0LUlELTg1XzIwMTYtMDYtMDZUMTc6MjI6MzJfMCwwMF8wLDAwXzAsMDBfMCwwMF8wLDAwX1dVK0dndEY2aVl3PV9VOkFUVTEyMzQ1Njc4LUsxX0ZqYzBqaVBoeXBVPQ.CpZm3FJjt5oW9uGxsan-lVenlejHdU6R2F7QLPDXK17kA2-6YBsXw6emZMg6wY_7kzapFV5vcS3YFbaRYOJJ6w", 
+	      "lastTurnoverCounter": 1290613, 
+	      "startReceiptJWS": "eyJhbGciOiJFUzI1NiJ9.X1IxLUFUMF9DQVNIQk9YLURFTU8tMV9DQVNIQk9YLVZJUlQtMy1SZWNlaXB0LUlELTFfMjAxNi0wMy0xMVQwMzo1NzowOF8wLDAwXzAsMDBfMCwwMF8wLDAwXzAsMDBfSER5VXNJdDlRYWM9X1U6QVRVMTIzNDU2NzgtSzBfdFh5WVhtdlJVUHc9.DrX3OMpAYJ39aBhf-czHAVNQezhMjhSe9fbHVL6QjMncupFbKWI17rxkiPVUHbWkIn95nLIEqbCqldErBV9iww"
+	    }
+	  ], 
+	  "usedReceiptIds": [
+	    ...
+	  ]
+	}
+
+Er enthält den letzten bekannten Zustand aller drei Kassen. Ohne den
+Zustand, und insbesondere den Startbeleg, der vorherigen Kassa, kann keine
+zusätzliche Kassa im Verbund geprüft werden. Beispielsweise wird der
+folgende Befehl scheitern, da der Startbeleg der ersten Kassa `verify.py`
+nicht bekannt ist:
+
+	./verify.py json tdata/master_key_store.json tdata/dep-export1.json
 
 Inkrementelle DEP Prüfung im Registrierkassenverbund
 ----------------------------------------------------
 
-TODO
+Die Trainingsdaten stellen folgende DEPs zur Verfügung:
+* [dep-export0.json](trainingdata/deps/cluster_split/dep-export0.json)
+* [dep-export1.json](trainingdata/deps/cluster_split/dep-export1.json)
+* [dep-export2.json](trainingdata/deps/cluster_split/dep-export2.json)
+* [dep-export3.json](trainingdata/deps/cluster_split/dep-export3.json)
+* [dep-export4.json](trainingdata/deps/cluster_split/dep-export4.json)
+* [dep-export5.json](trainingdata/deps/cluster_split/dep-export5.json)
+* [dep-export6.json](trainingdata/deps/cluster_split/dep-export6.json)
+* [dep-export7.json](trainingdata/deps/cluster_split/dep-export7.json)
+* [dep-export8.json](trainingdata/deps/cluster_split/dep-export8.json)
+
+Es handelt sich wiederum um einen Registrierkassenverbund mit drei Kassen.
+Allerdings sind die DEPs der einzelnen Kassen in je drei Segmente
+unterteilt. Die Dateien `dep-export0.json`, `dep-export1.json` und
+`dep-export2.json` gehören zur ersten Kassa, `dep-export3.json`,
+`dep-export4.json` und `dep-export5.json` zur zweiten und
+`dep-export6.json`, `dep-export7.json` und `dep-export8.json` zur dritten.
+
+Wie in den beiden vorherigen Abschnitten gelten folgende Einschränkungen
+für die DEP Prüfung:
+* Ein DEP Abschnitt einer Kassa kann erst geprüft werden, wenn alle
+  vorherigen geprüft wurden.
+* Eine neue Kassa im Verbund kann erst geprüft werden, wenn der Startbeleg
+  der vorherigen bekannt ist.
+
+Das Keyword `continue` setzt die Prüfung des DEP's der letzten bekannten
+Kassa im Verbund fort. Damit können alle neun DEPs wie folgt geprüft
+werden:
+
+	./verify.py state | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export2.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export3.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export4.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export5.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export6.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export7.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export8.json
+
+Hier wird allerdings davon ausgegangen, dass alle DEP Teile einer Kassa
+vorhanden sind, bevor die nächste Kassa geprüft wird. Es ist aber auch
+möglich, anstatt des `continue` Keywords den Index eines Kassenzustands im
+Zustandsspeicher anzugeben, an dem die Prüfung fortgesetzt werden soll. So
+kann man zuerst die ersten DEP Teile jeder Kassa prüfen, dann die zweiten
+und zuletzt die dritten:
+
+	./verify.py state | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export3.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export6.json | \
+	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export4.json | \
+	./verify.py state 2 json tdata/master_key_store.json tdata/dep-export7.json | \
+	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export2.json | \
+	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export5.json | \
+	./verify.py state 2 json tdata/master_key_store.json tdata/dep-export8.json
+
+Es können auch zuerst die ersten zwei Kassen geprüft und später die dritte
+hinzugefügt werden:
+
+	./verify.py state | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export3.json | \
+	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export4.json | \
+	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export2.json | \
+	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export5.json | \
+	./verify.py state json tdata/master_key_store.json tdata/dep-export6.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export7.json | \
+	./verify.py state continue json tdata/master_key_store.json tdata/dep-export8.json
+
+Prinzipiell ist so jede beliebige Reihenfolge möglich, solange die oben
+genannten Einschränkungen beachtet werden.
