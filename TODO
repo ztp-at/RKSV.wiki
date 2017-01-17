@@ -4,8 +4,5 @@ index:
 * Übersicht/Einleitung (DEPs, Rechnungsformate, relevante Dokumente verlinken, A-SIT Tools)
 * Rechnungsformate (wo verwendet? Konvertierung, aus Bildern holen, img_decode.py, receipt.py, receipt_host.py)
 * Konvertieren/Lesen von DEPs (convert.py, cert_extract.py)
-* Schlüsselverwaltung (Zertifikate und Public Keys, Key Stores, AES Keys, key_store.py and cert_extract.py)
 * Prüfen einzelner Rechnungen (Formate, verify_receipt.py, receipt_host.py)
-* Prüfen einfacher DEPs (offene und geschlossene Systeme, verschiedene Key Store Formate, verify.py, DEPs mit Certs, cert_extract.py)
-* Erweiterte DEP Prüfungen (Forsetzung, Verbund, Kassen in Verbund, States, verification_state.py, verify.py, für Verbund Testdaten mit Nummernkreisen generieren)
 * Fehlerreferenz
