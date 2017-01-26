@@ -8,19 +8,26 @@ können.
 
 JSON Web Signature Format
 -------------------------
-Dieses Format wird im DEP verwendet.
+Dieses Format wird im DEP verwendet. Der genaue Aufbau ist im [Detailfragen
+Dokument][1] in den Prozessen 2.3, 3.1 und 3.2 beschrieben. Die Skripte
+benutzen das Schlüsselwort `jws` für dieses Format.
 
 Maschinenlesbarer Code
 ----------------------
-TODO
+Der maschinenlesbare Code wird in typischerweise als QR-Code auf Belegen
+abgebildet. Der Aufbau wird in den [Detailfragen][1] in Prozess 4.1
+erläuteret. Die Skripte verwenden das Schlüsselwort `qr` für dieses Format.
 
 OCR Zeichenkette
 ----------------
-TODO
+Alternativ zu einem QR-Code kann auch eine OCR Zeichenkette auf einen Beleg
+aufgedruckt werden. Der genaue Aufbau ist wiederum in den [Detailfragen][1]
+in Prozess 4.3 beschrieben. Die Skripte verwenden das Schlüsselwort `ocr`
+für dieses Format.
 
 URL
 ---
-TODO
+TODO: Erkennung des Hashs bzw. Alternative in Anchor erklären!
 
 CSV
 ---
@@ -49,3 +56,12 @@ findet und dekodiert den QR-Code und gibt den maschinenlesbaren Code aus:
 	_R1-AT100_CASHBOX-DEMO-1_CASHBOX-DEMO-1-Receipt-ID-13_2016-03-17T13:33:14_19,30_34,21_140,19_137,13_43,93_rwOkdXOMDZ4=_f805565eae6c6028_SARdRhRYXRY=_rsz1dFNUwSw/mWg9Y2CwZlLxxR/skSaQSo5htLU3NtyNuHURVcCoXAW/5usiKFcCmYwhK9gqnPok/RDuW4Y4ew==
 
 .
+
+Webserver für URL-Belege
+------------------------
+TODO
+
+Referenzen
+----------
+
+[1]: https://github.com/a-sit-plus/at-registrierkassen-mustercode/releases/download/1.2-DOK/2016-09-05-Detailfragen-RKSV-V1.2.pdf "Festlegungen des BMF zu Detailfragen der Registrierkassensicherheitsverordnung (RKSV)"
