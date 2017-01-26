@@ -3,6 +3,6 @@ add tutorials for verification/conversion tools, explain how everything fits tog
 index:
 * Übersicht/Einleitung (DEPs, Rechnungsformate, relevante Dokumente verlinken, A-SIT Tools)
 * Rechnungsformate (wo verwendet? Konvertierung, aus Bildern holen, img_decode.py, receipt.py, receipt_host.py)
-* Konvertieren/Lesen von DEPs (convert.py, cert_extract.py)
 * Prüfen einzelner Rechnungen (Formate, verify_receipt.py, receipt_host.py)
 * Fehlerreferenz
+* Anmerkung: Im Zweifelsfall zählen die Ergebnisse von FON!
