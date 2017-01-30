@@ -19,4 +19,5 @@ konvertiert das DEP in `dep.json` in eine CSV Datei. Mit
 kann der Prozess rückgängig gemacht werden.
 
 Das exakte Format der CSV Belege wird in
-[Belegformate](tutorial/Belegformate.md) beschrieben.
+[Belegformate](https://github.com/prentner/RKSV/wiki/Belegformate)
+beschrieben.
