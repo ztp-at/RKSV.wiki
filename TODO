@@ -1,8 +1,2 @@
-all in german
-add tutorials for verification/conversion tools, explain how everything fits together and how things can be used, provide example DEPs and commands
-index:
-* Übersicht/Einleitung (DEPs, Rechnungsformate, relevante Dokumente verlinken, A-SIT Tools)
-* Rechnungsformate (wo verwendet? Konvertierung, aus Bildern holen, img_decode.py, receipt.py, receipt_host.py)
-* Prüfen einzelner Rechnungen (Formate, verify_receipt.py, receipt_host.py)
 * Fehlerreferenz
 * Anmerkung: Im Zweifelsfall zählen die Ergebnisse von FON!
