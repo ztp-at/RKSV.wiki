@@ -27,18 +27,32 @@ für dieses Format.
 
 URL
 ---
-TODO: Erkennung des Hashs bzw. Alternative in Anchor erklären!
+Ist ein QR-Code oder eine OCR Zeichenkette zu lang um auf einer Rechnung
+aufgedruckt zu werden, kann auch eine URL an der der Beleg als
+"Maschinenlesbarer Code" verfügbar ist angegeben werden. Die URL muss einen
+Hash von dem maschinenlesbaren Code enthalten, damit beim Abruf geprüft
+werden kann, ob der hinterlegte Beleg und der Beleg, der an der Kassa
+erstellt wurde, übereinstimmen. Der genaue Aufbau der Daten, die der Server
+beim Aufruf einer URL liefern soll, sowie das Verfahren zur Erzeugung des
+Hash-Werts, sind in den [Detailfragen][1] in Prozess 4.4. beschrieben. Die
+Skripte verwenden das Schlüsselwort `url` für dieses Format.
+
+Wird `url` als Eingabeformat verwendet, so muss eine gültige URL angegeben
+werden, von der der passende Beleg heruntergeladen werden kann. Die Skripts
+werden die URL nach einer Zeichenkette durchsuchen, die das richtige Format
+für den Hash-Wert hat und die letzte passende Stelle gegen den berechneten
+Hash, über den herundergeladenen Beleg, vergleichen. Alternativ kann der
+Hash auch explizit über das Fragment-Element der URL angegeben werden.
+
+Wird `url` als Ausgabeformat angegeben, wird lediglich der Hash-Wert für
+die URL ausgegeben.
 
 CSV
 ---
-TODO
-
-Konvertierung
--------------
-Das Skript `receipt.py` kann Belege von jedem der oben genannten Formate in
-jedes andere konvertieren.
-
-TODO
+Das CSV Format wird zusätzlich zu den in der RKSV genannten Formaten
+angeboten. Es ist identisch zum "Maschinenlesbaren Code", aber der erste
+`_` wird entfernt und alle weiteren durch `;` ersetzt. Die Skripte
+verwenden das Schlüsselwort `csv` für dieses Format.
 
 QR-Codes lesen
 --------------
@@ -59,7 +73,70 @@ findet und dekodiert den QR-Code und gibt den maschinenlesbaren Code aus:
 
 Webserver für URL-Belege
 ------------------------
-TODO
+Um den Umgang mit Belegen im URL Format zu erleichtern, beinhaltet das
+Repository auch einen kleinen Webserver in `receipt_host.py`.
+
+Als ersten Parameter benötigt dieses Skript das Format der Eingabedaten.
+Unterstützt werden einzelne Belege im JWS Format, einer pro Zeile, was mit
+dem `jws` Schlüssewort angegeben wird und das Einlesen eines ganzen DEP's,
+welches mit `dep` gewählt wird.
+
+Das Skript liest die Daten von der Standardeingabe, konvertiert die Belege
+in das QR-Code Format, welches der Webserver auf Anfrage bereitstellen
+soll und berechnet den jeweils dazugehörigen URL-Hash.
+
+Nachdem `receipt_host.py` gestartet wurde, kann ein Beleg unter
+`http://127.0.0.1:5000/<URL-Hash>` abgerufen werden.
+
+Beispielsweise, kann der Webserver mit
+
+	./receipt_host.py dep < dep.json
+
+mit den Belegen in `dep.json` gestartet werden.
+
+Konvertierung
+-------------
+Das Skript `receipt.py` kann Belege von jedem der oben genannten Formate in
+jedes andere konvertieren. Der erste Parameter für das Skript ist das
+Schlüsselwort (siehe oben) für das Eingabeformat, der zweite das für das
+Ausgabeformat. Das Skript liest Belege, jeweils einen pro Zeile, von der
+Standardeingabe ein und gibt die konvertierten Belege auf der
+Standardausgabe aus.
+
+Die Trainingsdaten enthalten Belege in verschiedenen Formaten. Für jedes
+Format sind sowohl Belege aus offenen und aus geschlossenen Systemen
+verfügbar. Falls später nicht anders erwähnt, werden diese Dateien im
+gesamten Tutorial verwendet:
+
+* [open.jws](trainingdata/receipts/open.jws),
+  [closed.jws](trainingdata/receipts/closed.jws): Belege im JWS Format.
+* [open.qr](trainingdata/receipts/open.qr),
+  [closed.qr](trainingdata/receipts/closed.qr): Belege als
+  "Maschinenlesbarer Code" bzw. im QR-Code Format.
+* [open.ocr](trainingdata/receipts/open.ocr),
+  [closed.ocr](trainingdata/receipts/closed.ocr): Belege im OCR Format.
+* [open.url](trainingdata/receipts/open.url),
+  [closed.url](trainingdata/receipts/closed.url): Belege im URL Format.
+  Diese Dateien enthalten nicht nur die URL-Hashes, sondern eine
+  vollständige URL, die mit dem oben beschriebenen `receipt_host.py` Skript
+  kompatibel ist. Die dazugehörigen Belege für `receipt_host.py` können aus
+  `open.jws` bzw. aus `closed.jws` gelesen werden.
+* [open.csv](trainingdata/receipts/open.csv),
+  [closed.csv](trainingdata/receipts/closed.csv): Belege im CSV Format.
+
+Um beispielsweise Belege im QR-Code Format ins OCR Format zu konvertieren,
+kann folgender Befehl benutzt werden:
+
+	./receipt.py qr ocr < open.qr > open.ocr
+
+Um Belege aus einem DEP zu konvertieren, kann `receipt.py` mit `convert.py`
+kombiniert werden:
+
+	./convert.py json2csv < dep.json | tail -n +2 | ./receipt.py csv qr
+
+Dieser Befehl konvertiert zunächst das DEP ins CSV Format, entfernt danach
+die Kopfzeile des CSV's und konvertiert zuletzt die einzelnen CSV Belege
+ins QR-Code Format.
 
 Referenzen
 ----------
