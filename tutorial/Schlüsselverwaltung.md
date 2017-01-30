@@ -45,8 +45,9 @@ Key Stores können mit dem `key_store.py` Skript erzeugt und verwaltet
 werden. In diesem Fall sind sie einfache Key-Value Stores. Für Zertifikate
 wird die jeweilige Seriennummer als Key verwendet, für Public Keys die
 Key-ID. Das `key_store.py` Skript speichert Key Stores als einfach INI
-Dateien. Zur Kompatibilität mit dem A-SIT Plus Prüfwerkzeug können diese
-aber auch von und in das dort verwendete JSON Format konvertiert werden.
+Dateien. Zur Kompatibilität mit dem [A-SIT Plus Prüfwerkzeug][1] können
+diese aber auch von und in das dort verwendete JSON Format konvertiert
+werden.
 
 In den Trainingsdaten für dieses Tutorial werden Key Stores, die die
 benutzten Zertifikate und Public Keys enthalten bereitgestellt:
@@ -58,3 +59,10 @@ benutzten Zertifikate und Public Keys enthalten bereitgestellt:
   AES Key aus [base64AESKey.txt](trainingdata/keymat/base64AESKey.txt).
 Sofern nicht anders angegeben, wird in den folgenden Beispielen eine dieser
 beiden Dateien als Key Store verwendet.
+
+Referenzen
+----------
+
+* [A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool][1]
+
+[1]: https://github.com/a-sit-plus/at-registrierkassen-mustercode "A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool"
