@@ -138,7 +138,14 @@ Dieser Befehl konvertiert zunächst das DEP ins CSV Format, entfernt danach
 die Kopfzeile des CSV's und konvertiert zuletzt die einzelnen CSV Belege
 ins QR-Code Format.
 
+Kann ein Beleg nicht konvertiert werden (z.B. weil er in einem ungültigen
+Format abgelegt wurde) terminiert `convert.py` mit einer Fehlermeldung. Die
+restlichen Belege werden nicht mehr konvertiert.
+
 Referenzen
 ----------
+
+* [Festlegungen des BMF zu Detailfragen der
+  Registrierkassensicherheitsverordnung (RKSV)][1]
 
 [1]: https://github.com/a-sit-plus/at-registrierkassen-mustercode/releases/download/1.2-DOK/2016-09-05-Detailfragen-RKSV-V1.2.pdf "Festlegungen des BMF zu Detailfragen der Registrierkassensicherheitsverordnung (RKSV)"
