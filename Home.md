@@ -12,7 +12,14 @@ Registrierkassen- und Belegerteilungspflicht][3] weitgehend umgesetzt.
 Warnung
 -------
 
-TODO
+Die hier zur Verfügung gestellten Prüftools sind nicht geeignet einer
+Registrierkassen-Implementierung ein gesetzeskonformes Funktionieren zu
+bescheinigen. Für die Korrektheit der Prüfergebnisse kann nicht garantiert
+werden. Nur die Ergebnisse der offiziellen Prüftools der [A-SIT Plus
+GmbH][4] und des [BMF][5] sind verlässlich.
+
+Weiters, ist kein Teil des vorhandenen Codes geeignet in einer produktiven
+Registrierkassen-Implementierung verwendet zu werden.
 
 Dokumentation
 -------------
