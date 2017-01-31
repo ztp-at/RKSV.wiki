@@ -1,7 +1,7 @@
 Tutorial
 ========
 
-Dieses Dokument soll eine Einführung in die Verwendung der bereitgestellen
+Dieses Dokument soll eine Einführung in die Verwendung der bereitgestellten
 Verifikations- und Analysetools geben. Folgende Themen werden behandelt:
 
 * [DEPs ansehen](https://github.com/prentner/RKSV/wiki/DEPs-ansehen)

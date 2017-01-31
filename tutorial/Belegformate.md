@@ -3,26 +3,26 @@ Belegformate
 
 Wie bereits erwähnt, werden fünf Belegformate von den RKSV-Tools
 unterstützt. Diese werden unten genau beschrieben. Das Repository enthält
-ein Skript mit dem Belege in verschiedene Formate konviertiert werden
+ein Skript mit dem Belege in verschiedene Formate konvertiert werden
 können.
 
 JSON Web Signature Format
 -------------------------
 Dieses Format wird im DEP verwendet. Der genaue Aufbau ist im [Detailfragen
-Dokument][1] in den Prozessen 2.3, 3.1 und 3.2 beschrieben. Die Skripte
+Dokument][1] in den Prozessen 2.3, 3.1 und 3.2 beschrieben. Die Skripts
 benutzen das Schlüsselwort `jws` für dieses Format.
 
 Maschinenlesbarer Code
 ----------------------
 Der maschinenlesbare Code wird in typischerweise als QR-Code auf Belegen
 abgebildet. Der Aufbau wird in den [Detailfragen][1] in Prozess 4.1
-erläuteret. Die Skripte verwenden das Schlüsselwort `qr` für dieses Format.
+erläutert. Die Skripts verwenden das Schlüsselwort `qr` für dieses Format.
 
 OCR Zeichenkette
 ----------------
 Alternativ zu einem QR-Code kann auch eine OCR Zeichenkette auf einen Beleg
 aufgedruckt werden. Der genaue Aufbau ist wiederum in den [Detailfragen][1]
-in Prozess 4.3 beschrieben. Die Skripte verwenden das Schlüsselwort `ocr`
+in Prozess 4.3 beschrieben. Die Skripts verwenden das Schlüsselwort `ocr`
 für dieses Format.
 
 URL
@@ -35,13 +35,13 @@ werden kann, ob der hinterlegte Beleg und der Beleg, der an der Kassa
 erstellt wurde, übereinstimmen. Der genaue Aufbau der Daten, die der Server
 beim Aufruf einer URL liefern soll, sowie das Verfahren zur Erzeugung des
 Hash-Werts, sind in den [Detailfragen][1] in Prozess 4.4. beschrieben. Die
-Skripte verwenden das Schlüsselwort `url` für dieses Format.
+Skripts verwenden das Schlüsselwort `url` für dieses Format.
 
 Wird `url` als Eingabeformat verwendet, so muss eine gültige URL angegeben
 werden, von der der passende Beleg heruntergeladen werden kann. Die Skripts
 werden die URL nach einer Zeichenkette durchsuchen, die das richtige Format
 für den Hash-Wert hat und die letzte passende Stelle gegen den berechneten
-Hash, über den herundergeladenen Beleg, vergleichen. Alternativ kann der
+Hash, über den heruntergeladenen Beleg, vergleichen. Alternativ kann der
 Hash auch explizit über das Fragment-Element der URL angegeben werden.
 
 Wird `url` als Ausgabeformat angegeben, wird lediglich der Hash-Wert für
@@ -51,7 +51,7 @@ CSV
 ---
 Das CSV Format wird zusätzlich zu den in der RKSV genannten Formaten
 angeboten. Es ist identisch zum "Maschinenlesbaren Code", aber der erste
-`_` wird entfernt und alle weiteren durch `;` ersetzt. Die Skripte
+`_` wird entfernt und alle weiteren durch `;` ersetzt. Die Skripts
 verwenden das Schlüsselwort `csv` für dieses Format.
 
 QR-Codes lesen
@@ -69,8 +69,6 @@ findet und dekodiert den QR-Code und gibt den maschinenlesbaren Code aus:
 
 	_R1-AT100_CASHBOX-DEMO-1_CASHBOX-DEMO-1-Receipt-ID-13_2016-03-17T13:33:14_19,30_34,21_140,19_137,13_43,93_rwOkdXOMDZ4=_f805565eae6c6028_SARdRhRYXRY=_rsz1dFNUwSw/mWg9Y2CwZlLxxR/skSaQSo5htLU3NtyNuHURVcCoXAW/5usiKFcCmYwhK9gqnPok/RDuW4Y4ew==
 
-.
-
 Webserver für URL-Belege
 ------------------------
 Um den Umgang mit Belegen im URL Format zu erleichtern, beinhaltet das
@@ -78,7 +76,7 @@ Repository auch einen kleinen Webserver in `receipt_host.py`.
 
 Als ersten Parameter benötigt dieses Skript das Format der Eingabedaten.
 Unterstützt werden einzelne Belege im JWS Format, einer pro Zeile, was mit
-dem `jws` Schlüssewort angegeben wird und das Einlesen eines ganzen DEP's,
+dem `jws` Schlüsselwort angegeben wird und das Einlesen eines ganzen DEPs,
 welches mit `dep` gewählt wird.
 
 Das Skript liest die Daten von der Standardeingabe, konvertiert die Belege
@@ -135,7 +133,7 @@ kombiniert werden:
 	./convert.py json2csv < dep.json | tail -n +2 | ./receipt.py csv qr
 
 Dieser Befehl konvertiert zunächst das DEP ins CSV Format, entfernt danach
-die Kopfzeile des CSV's und konvertiert zuletzt die einzelnen CSV Belege
+die Kopfzeile des CSVs und konvertiert zuletzt die einzelnen CSV Belege
 ins QR-Code Format.
 
 Kann ein Beleg nicht konvertiert werden (z.B. weil er in einem ungültigen

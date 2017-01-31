@@ -141,7 +141,7 @@ zuerst mit
 aus dem DEP extrahiert werden. Die Zertifikate werden in `tdata/crts` unter
 `<Seriennummer>.crt` abgespeichert.
 
-Jetzt können die Zertifikate wie folgt zu einem neuen Key Store hinzugefürt
+Jetzt können die Zertifikate wie folgt zu einem neuen Key Store hinzugefügt
 werden:
 
 	./key_store.py tdata/closed_store_certs.ini create

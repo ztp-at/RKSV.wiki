@@ -3,8 +3,8 @@ Erweiterte DEP-Prüfung
 
 Im vorherigen Abschnitt wurde die Überprüfung von DEPs vereinfacht gezeigt.
 Es wurde stets nur ein komplettes DEP von einer Kassa geprüft. Die
-Prüfskripte unterstützen jedoch zwei weitere Anwendungsfälle:
-* Inkrementelle Prüfung eines, in mehreren Teilen verfügbaren, DEP's.
+Prüfskripts unterstützen jedoch zwei weitere Anwendungsfälle:
+* Inkrementelle Prüfung eines, in mehreren Teilen verfügbaren, DEPs.
 * Prüfung von DEPs aus einem Registrierkassenverbund.
 
 Registrierkassenverbund
@@ -28,7 +28,7 @@ die Eindeutigkeit der Belegnummern überprüft.
 Zustandsspeicher
 ----------------
 
-Da im Gegensatz zur Prüfung eines kompletten DEP's hier mehrere Dateien
+Da im Gegensatz zur Prüfung eines kompletten DEPs hier mehrere Dateien
 (eventuell auch in großen zeitlichen Abständen) geprüft werden müssen, muss
 der Zustand zwischen einzelnen Prüfvorgängen gesichert werden.
 
@@ -48,7 +48,7 @@ jede Kassa wird folgendes abgelegt:
 * ob der nächste Beleg ein Nullbeleg sein muss.
 
 Mithilfe dieser Informationen, kann die Prüfung des DEPs einer der Kassen
-im Verbund fortgesetzt werdeni, wenn neue Belege vorhanden sind und, weil die
+im Verbund fortgesetzt werden, wenn neue Belege vorhanden sind und, weil die
 Startbelege gespeichert werden, das DEP einer neuen Kassa im Verbund
 geprüft werden.
 
@@ -71,7 +71,7 @@ bereit:
 * [dep-export2.json](trainingdata/deps/closed_split/dep-export2.json)
 
 Wie zuvor gehen wir davon aus, dass alle Dateien im Unterordner `tdata` im
-Repository liegen. Der erste Teil des DEP's kann wie bei einfachen DEPs mit
+Repository liegen. Der erste Teil des DEPs kann wie bei einfachen DEPs mit
 
 	./verify.py json tdata/master_key_store.json tdata/dep-export0.json
 
@@ -149,9 +149,9 @@ Jetzt kann `dep-export1.json` erfolgreich geprüft werden. Hierfür muss der
 	./verify.py state continue json tdata/master_key_store.json tdata/dep-export1.json \
 	< tdata/state.json
 
-Das `continue` Keyword weist das `verify.py` Skript an die Prüfung bei der
-letzten Kassa im Verbund (in diesem Fall hat der Verbund nur eine Kassa)
-fortzusetzen, anstatt eine neue anzulegen. Auch hier wird wieder ein
+Das `continue` Schlüsselwort weist das `verify.py` Skript an die Prüfung
+bei der letzten Kassa im Verbund (in diesem Fall hat der Verbund nur eine
+Kassa) fortzusetzen, anstatt eine neue anzulegen. Auch hier wird wieder ein
 Zustandsspeicher ausgegeben:
 
 	{
@@ -168,7 +168,7 @@ Zustandsspeicher ausgegeben:
 	  ]
 	}
 
-Sind, so wie in diesem Fall, alle Teile des DEP's vorhanden, muss der
+Sind, so wie in diesem Fall, alle Teile des DEPs vorhanden, muss der
 Zustand nicht, wie oben, in einer Datei zwischengelagert werden, sondern
 kann mittels Pipes zwischen den Aufrufen von `verify.py` durchgereicht
 werden:
@@ -182,7 +182,7 @@ werden:
 Der finale Zustand in `state.json` kann bei der Prüfung des nächsten DEP
 Abschnitts (sobald vorhanden) verwendet werden. Zu beachten ist, dass bei
 der Prüfung des ersten DEP Teils, der den Startbeleg enthält, nicht das
-`continue` Keyword verwendet werden darf.
+`continue` Schlüsselwort verwendet werden darf.
 
 Wie auch schon bei der einfachen DEP Prüfung, kann auch das INI Format für
 den Key Store verwendet werden.
@@ -196,12 +196,13 @@ drei Kassen bereit:
 * [dep-export1.json](trainingdata/deps/cluster/dep-export1.json)
 * [dep-export2.json](trainingdata/deps/cluster/dep-export2.json)
 
-Wird mit `verify.py` ein DEP mit dem `state` Keyword (und ohne `continue`)
-geprüft, so wird eine neue Kassa im ausgegebenen Zustandsspeicher angelegt.
-Die erste Kassa muss mit der Kassen-ID verkettet sein. Jede weitere wird
-mit dem Startbeleg der vorherigen verkettet. Für die DEP-Prüfung bedeutet
-das, dass das DEP einer Kassa im Verbund erst geprüft werden kann, wenn der
-Startbeleg der vorherigen erfasst wurde (z.B. durch Prüfung des DEP's).
+Wird mit `verify.py` ein DEP mit dem `state` Schlüsselwort (und ohne
+`continue`) geprüft, so wird eine neue Kassa im ausgegebenen
+Zustandsspeicher angelegt. Die erste Kassa muss mit der Kassen-ID verkettet
+sein. Jede weitere wird mit dem Startbeleg der vorherigen verkettet. Für
+die DEP-Prüfung bedeutet das, dass das DEP einer Kassa im Verbund erst
+geprüft werden kann, wenn der Startbeleg der vorherigen erfasst wurde (z.B.
+durch Prüfung des DEPs).
 
 Wiederum davon ausgehend, dass alle relevanten Trainingsdaten in `tdata`
 liegen, können die drei DEPs des Verbunds wie folgt geprüft werden:
@@ -276,9 +277,9 @@ für die DEP Prüfung:
 * Eine neue Kassa im Verbund kann erst geprüft werden, wenn der Startbeleg
   der vorherigen bekannt ist.
 
-Das Keyword `continue` setzt die Prüfung des DEP's der letzten bekannten
-Kassa im Verbund fort. Damit können alle neun DEPs wie folgt geprüft
-werden:
+Das Schlüsselwort `continue` setzt die Prüfung des DEPs der letzten
+bekannten Kassa im Verbund fort. Damit können alle neun DEPs wie folgt
+geprüft werden:
 
 	./verify.py state | \
 	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
@@ -293,10 +294,10 @@ werden:
 
 Hier wird allerdings davon ausgegangen, dass alle DEP Teile einer Kassa
 vorhanden sind, bevor die nächste Kassa geprüft wird. Es ist aber auch
-möglich, anstatt des `continue` Keywords den Index eines Kassenzustands im
-Zustandsspeicher anzugeben, an dem die Prüfung fortgesetzt werden soll. So
-kann man zuerst die ersten DEP Teile jeder Kassa prüfen, dann die zweiten
-und zuletzt die dritten:
+möglich, anstatt des `continue` Schlüsselworts den Index eines Kassenzustands
+im Zustandsspeicher anzugeben, an dem die Prüfung fortgesetzt werden soll. So
+kann man zuerst die ersten DEP Teile jeder Kassa prüfen, dann die zweiten und
+zuletzt die dritten:
 
 	./verify.py state | \
 	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \

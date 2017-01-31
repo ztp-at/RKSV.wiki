@@ -16,9 +16,9 @@ Bei der Prüfung eines kompletten DEPs gibt es zwei Fälle:
 * Werden die Felder `Signaturzertifikat` und `Zertifizierungsstellen`
   verwendet, so müssen alle Belege in einer Beleg-Gruppe mit dem Zertifikat
   in `Signaturzertifikat` signiert sein und dieses Zertifikat, oder eines
-  aus `Zertifizierungsstellen` muss den Prüfskripten bekannt sein.
+  aus `Zertifizierungsstellen` muss den Prüfskripts bekannt sein.
 * Werden die Felder nicht verwendet, so müssen alle Zertifikate bzw. Public
-  Keys, die zur Signierung von Belegen benutzt wurden den Prüfskripten
+  Keys, die zur Signierung von Belegen benutzt wurden den Prüfskripts
   bekannt sein und die Seriennummern bzw. Key-IDs müssen mit jenen in den
   jeweiligen Belegen übereinstimmen.
 Soll die Entwicklung des Umsatzzählers ebenfalls überprüft werden, so muss
@@ -27,7 +27,7 @@ auch der AES Key, den die Kassa zur Verschlüsselung verwendet bekannt sein.
 AES Keys
 --------
 
-Der AES Key muss Base64 encodet in einer eigenen Datei bereitgestellt
+Der AES Key muss Base64 encodiert in einer eigenen Datei bereitgestellt
 werden.
 
 Der in den Trainingsdaten für dieses Tutorial verwendete AES Key liegt in

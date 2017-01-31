@@ -24,7 +24,7 @@ Registrierkassen-Implementierung verwendet zu werden.
 Dokumentation
 -------------
 
-Ein Tutorial zu einigen der verfügberen Tools befindet sich
+Ein Tutorial zu einigen der verfügbaren Tools befindet sich
 [hier](https://github.com/prentner/RKSV/wiki/Tutorial).
 
 Eine vollständige Dokumentation aller verfügbaren Tools und deren
