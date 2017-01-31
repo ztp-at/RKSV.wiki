@@ -3,9 +3,9 @@ Einzelne Belege prüfen
 
 Wie schon bei der DEP-Prüfung, muss zur Prüfung einzelner Belege das
 entsprechende Schlüsselmaterial in einem Key Store verfügbar sein. Hierbei
-ist zu beachten, dass im Gegensatz zur DEP-Prüfung keine Zertifikatsketten
-existieren. Ein Beleg enthält nur die Seriennummer bzw. Key ID des
-Zertifikats bzw. Public Keys mit dem er signiert wurde. Der Key Store muss
+ist zu beachten, dass, im Gegensatz zur DEP-Prüfung, keine Zertifikatsketten
+existieren. Ein Beleg enthält nur die Seriennummer bzw. Key-ID des
+Zertifikats bzw. Public Keys, mit dem er signiert wurde. Der Key Store muss
 folglich die entsprechenden Zertifikate bzw. Public Keys direkt enthalten.
 
 Einzelne Belege können mit dem `verify_receipt.py` Skript überprüft werden.
@@ -55,9 +55,9 @@ Mit den konkreten Trainingsdaten, gibt `verify_receipt.py` folgendes aus:
 
 Einige Belege konnten nicht erfolgreich geprüft werden, da sie keine
 gültige Signatur haben. In diesem Fall ist die Sicherheitseinrichtung beim
-erstellen der Belege ausgefallen. Im Kontext eines DEP ist ein solcher
+Erstellen der Belege ausgefallen. Im Kontext eines DEPs ist ein solcher
 Ausfall erlaubt. Da aber einzelne Belege und kein DEP geprüft werden, kann
-nicht sichergestellt werden ob diese Belege auch ohne gültige Signatur
+nicht sichergestellt werden, ob diese Belege auch ohne gültige Signatur
 erlaubt sind.
 
 Werden URL Belege geprüft, so müssen vollständige URLs, die den

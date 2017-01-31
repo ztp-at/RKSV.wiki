@@ -1,9 +1,9 @@
 Erweiterte DEP-Prüfung
 ======================
 
-Im vorherigen Abschnitt wurde die Überprüfung von DEPs vereinfacht gezeigt.
-Es wurde stets nur ein komplettes DEP von einer Kassa geprüft. Die
-Prüfskripts unterstützen jedoch zwei weitere Anwendungsfälle:
+Die Überprüfung von DEPs wurde bereits vereinfacht gezeigt. Es wurde stets nur
+ein komplettes DEP von einer einzelnen Kassa geprüft. Die Prüfskripts
+unterstützen jedoch zwei weitere Anwendungsfälle:
 * Inkrementelle Prüfung eines, in mehreren Teilen verfügbaren, DEPs.
 * Prüfung von DEPs aus einem Registrierkassenverbund.
 
@@ -15,11 +15,11 @@ Belegerteilungspflicht][1] vom 4. August 2016 wird der
 Registrierkassenverbund definiert. Hierbei handelt es sich um einen
 Zusammenschluss von Registrierkassen in einem geschlossenen Gesamtsystem.
 Alle Kassen in einem Verbund verwenden den selben AES Schlüssel und die
-selbe Kassen-ID. Allerdings, müssen die Belegnummern der Kassen aus
-getrennten Nummernkreisen sein. Der Startbeleg der ersten Kassa im Verbund
-wird wie bei gewöhnlichen Systemen mit der Kassen-ID verkettet. Die
-Startbelege jeder weiteren Kassa im Verbund werden mit dem Startbeleg der
-jeweils vorherigen Kassa verkettet.
+selbe Kassen-ID. Allerdings müssen die Belegnummern der Kassen aus getrennten
+Nummernkreisen sein. Der Startbeleg der ersten Kassa im Verbund wird, wie bei
+gewöhnlichen Systemen, mit der Kassen-ID verkettet. Die Startbelege jeder
+weiteren Kassa im Verbund werden mit dem Startbeleg der jeweils vorherigen
+Kassa verkettet.
 
 Mit den Prüfskripts können auch DEPs aus solchen Registrierkassenverbünden
 geprüft werden. Konkret werden die korrekte Verkettung der Startbelege und
@@ -28,7 +28,7 @@ die Eindeutigkeit der Belegnummern überprüft.
 Zustandsspeicher
 ----------------
 
-Da im Gegensatz zur Prüfung eines kompletten DEPs hier mehrere Dateien
+Da, im Gegensatz zur Prüfung eines kompletten DEPs, hier mehrere Dateien
 (eventuell auch in großen zeitlichen Abständen) geprüft werden müssen, muss
 der Zustand zwischen einzelnen Prüfvorgängen gesichert werden.
 
@@ -48,7 +48,7 @@ jede Kassa wird folgendes abgelegt:
 * ob der nächste Beleg ein Nullbeleg sein muss.
 
 Mithilfe dieser Informationen, kann die Prüfung des DEPs einer der Kassen
-im Verbund fortgesetzt werden, wenn neue Belege vorhanden sind und, weil die
+im Verbund fortgesetzt werden wenn neue Belege vorhanden sind und, weil die
 Startbelege gespeichert werden, das DEP einer neuen Kassa im Verbund
 geprüft werden.
 
@@ -81,7 +81,7 @@ Hierbei wird jedoch kein Zustandsspeicher angelegt und die Prüfung des
 nächsten Abschnitts scheitert.
 
 Wird der `state` Befehl an `verify.py` übergeben, so liest das Skript einen
-Zustandsspeicher von der Standardeingabe und gibt nach der Prüfung den
+Zustandsspeicher von der Standardeingabe und gibt, nach der Prüfung, den
 aktualisierten Zustandsspeicher auf der Standardeingabe aus.
 
 Mit
@@ -135,7 +135,7 @@ geprüft, so wird folgender Zustandsspeicher ausgegeben:
 	}
 
 Er enthält der letzten bekannten Zustand der geprüften Kassa und alle
-benutzen Belegnummern. Mit der Befehlszeile
+benutzten Belegnummern. Mit der Befehlszeile
 
 	./verify.py state | \
 	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json \
@@ -149,7 +149,7 @@ Jetzt kann `dep-export1.json` erfolgreich geprüft werden. Hierfür muss der
 	./verify.py state continue json tdata/master_key_store.json tdata/dep-export1.json \
 	< tdata/state.json
 
-Das `continue` Schlüsselwort weist das `verify.py` Skript an die Prüfung
+Das `continue` Schlüsselwort weist das `verify.py` Skript an, die Prüfung
 bei der letzten Kassa im Verbund (in diesem Fall hat der Verbund nur eine
 Kassa) fortzusetzen, anstatt eine neue anzulegen. Auch hier wird wieder ein
 Zustandsspeicher ausgegeben:

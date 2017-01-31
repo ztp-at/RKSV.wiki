@@ -26,7 +26,7 @@ Das offene System verwendet folgende Zertifikate:
 * [cert_2.crt](trainingdata/keymat/cert_2.crt)
 * [cert_3.crt](trainingdata/keymat/cert_3.crt)
 
-Davon ausgehend, dass alle Dateien in den Unterordner `tdata` im
+Davon ausgehend, dass alle Dateien in dem Unterordner `tdata` im
 Hauptverzeichnis des Repositories gespeichert wurden, kann der Key Store
 `open_store.ini` mit den folgenden Befehlen erzeugt und mit den
 Zertifikaten befüllt werden:
@@ -51,9 +51,9 @@ Nun kann das DEP in `open_full.json` mit dem Kommando
 	./verify.py keyStore tdata/open_store_ini tdata/open_full.json tdata/base64AESKey.txt
 
 geprüft werden. Da das DEP (hoffentlich) korrekt ist, gibt das `verify.py`
-Skript `Verification successful.` aus. Wenn die Überprüfung aus irgendeinem
-Grund scheitert, gibt das Skript eine Fehlermeldung aus, die anzeigt was
-das Problem ist und bei welchem Beleg es auftritt.
+Skript `Überprüfung erfolgreich.` aus. Wenn die Überprüfung aus irgendeinem
+Grund scheitert, gibt das Skript eine Fehlermeldung aus, die anzeigt was das
+Problem ist und bei welchem Beleg es auftritt.
 
 Das geschlossene System verwendet folgende Public Keys:
 * [cert_1.pub](trainingdata/keymat/cert_1.pub) mit ID `U:ATU12345678-K0`.
@@ -69,7 +69,7 @@ Analog zum offenen System, können diese wie folgt im Key Store
 	./key_store.py tdata/closed_store.ini add tdata/cert_3.pub U:ATU12345678-K2
 
 Da in einem geschlossenen System Public Keys verwendet werden, müssen diese
-mit einer ID unter der sie gesucht werden können abgelegt werden. Bei
+mit einer ID, unter der sie gesucht werden können, abgelegt werden. Bei
 Zertifikaten wird hingegen automatisch die Seriennummer verwendet.
 
 Das Anzeigen der Inhalte des neuen Key Stores funktioniert wie schon beim
@@ -120,7 +120,7 @@ kann das JSON Key Store Format verwendet werden. Der vorhandene
 
 mit `base64AESKey.txt` kombiniert und in `open_store.json` abgelegt werden.
 
-Jetzt kann das `open_full_with_certs.json` einfach mit
+Jetzt kann `open_full_with_certs.json` einfach mit
 
 	./verify.py json tdata/open_store.json tdata/open_full_with_certs.json
 

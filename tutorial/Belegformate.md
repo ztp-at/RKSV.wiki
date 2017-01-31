@@ -1,10 +1,9 @@
 Belegformate
 ============
 
-Wie bereits erwähnt, werden fünf Belegformate von den RKSV-Tools
-unterstützt. Diese werden unten genau beschrieben. Das Repository enthält
-ein Skript mit dem Belege in verschiedene Formate konvertiert werden
-können.
+Es werden fünf Belegformate von den RKSV-Tools unterstützt. Diese werden unten
+genau beschrieben. Das Repository enthält ein Skript mit dem Belege in
+verschiedene Formate konvertiert werden können.
 
 JSON Web Signature Format
 -------------------------
@@ -14,9 +13,9 @@ benutzen das Schlüsselwort `jws` für dieses Format.
 
 Maschinenlesbarer Code
 ----------------------
-Der maschinenlesbare Code wird in typischerweise als QR-Code auf Belegen
-abgebildet. Der Aufbau wird in den [Detailfragen][1] in Prozess 4.1
-erläutert. Die Skripts verwenden das Schlüsselwort `qr` für dieses Format.
+Der maschinenlesbare Code wird typischerweise als QR-Code auf Belegen
+abgebildet. Der Aufbau wird in den [Detailfragen][1] in Prozess 4.1 erläutert.
+Die Skripts verwenden das Schlüsselwort `qr` für dieses Format.
 
 OCR Zeichenkette
 ----------------
@@ -40,16 +39,16 @@ Skripts verwenden das Schlüsselwort `url` für dieses Format.
 Wird `url` als Eingabeformat verwendet, so muss eine gültige URL angegeben
 werden, von der der passende Beleg heruntergeladen werden kann. Die Skripts
 werden die URL nach einer Zeichenkette durchsuchen, die das richtige Format
-für den Hash-Wert hat und die letzte passende Stelle gegen den berechneten
-Hash, über den heruntergeladenen Beleg, vergleichen. Alternativ kann der
-Hash auch explizit über das Fragment-Element der URL angegeben werden.
+für den Hash-Wert hat, und die letzte passende Stelle gegen den, über den
+heruntergeladenen Beleg berechneten, Hash vergleichen. Alternativ kann der Hash
+auch explizit über das Fragment-Element der URL angegeben werden.
 
 Wird `url` als Ausgabeformat angegeben, wird lediglich der Hash-Wert für
 die URL ausgegeben.
 
 CSV
 ---
-Das CSV Format wird zusätzlich zu den in der RKSV genannten Formaten
+Das CSV Format wird zusätzlich zu den, in der RKSV genannten, Formaten
 angeboten. Es ist identisch zum "Maschinenlesbaren Code", aber der erste
 `_` wird entfernt und alle weiteren durch `;` ersetzt. Die Skripts
 verwenden das Schlüsselwort `csv` für dieses Format.
@@ -76,12 +75,12 @@ Repository auch einen kleinen Webserver in `receipt_host.py`.
 
 Als ersten Parameter benötigt dieses Skript das Format der Eingabedaten.
 Unterstützt werden einzelne Belege im JWS Format, einer pro Zeile, was mit
-dem `jws` Schlüsselwort angegeben wird und das Einlesen eines ganzen DEPs,
+dem `jws` Schlüsselwort angegeben wird, und das Einlesen eines ganzen DEPs,
 welches mit `dep` gewählt wird.
 
 Das Skript liest die Daten von der Standardeingabe, konvertiert die Belege
 in das QR-Code Format, welches der Webserver auf Anfrage bereitstellen
-soll und berechnet den jeweils dazugehörigen URL-Hash.
+soll, und berechnet den jeweils dazugehörigen URL-Hash.
 
 Nachdem `receipt_host.py` gestartet wurde, kann ein Beleg unter
 `http://127.0.0.1:5000/<URL-Hash>` abgerufen werden.
@@ -102,9 +101,9 @@ Standardeingabe ein und gibt die konvertierten Belege auf der
 Standardausgabe aus.
 
 Die Trainingsdaten enthalten Belege in verschiedenen Formaten. Für jedes
-Format sind sowohl Belege aus offenen und aus geschlossenen Systemen
-verfügbar. Falls später nicht anders erwähnt, werden diese Dateien im
-gesamten Tutorial verwendet:
+Format sind Belege aus offenen und aus geschlossenen Systemen verfügbar. Falls
+später nicht anders erwähnt, werden diese Dateien im gesamten Tutorial
+verwendet:
 
 * [open.jws](trainingdata/receipts/open.jws),
   [closed.jws](trainingdata/receipts/closed.jws): Belege im JWS Format.
