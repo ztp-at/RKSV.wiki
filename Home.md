@@ -15,8 +15,8 @@ Warnung
 Die hier zur Verfügung gestellten Prüftools sind nicht geeignet einer
 Registrierkassen-Implementierung ein gesetzeskonformes Funktionieren zu
 bescheinigen. Für die Korrektheit der Prüfergebnisse kann nicht garantiert
-werden. Nur die Ergebnisse der offiziellen Prüftools der [A-SIT Plus
-GmbH][4] und des [BMF][5] sind verlässlich.
+werden. Bei Unklarheiten sollten die offiziellen Prüftools der [A-SIT Plus
+GmbH][4] und des [BMF][5] konsultiert werden.
 
 Weiters, ist kein Teil des vorhandenen Codes geeignet in einer produktiven
 Registrierkassen-Implementierung verwendet zu werden.
