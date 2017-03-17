@@ -9,17 +9,10 @@ Konkret wurden die [Festlegungen des BMF zu Detailfragen der RKSV][2] und
 die Registrierkassenverbunde aus dem [Erlass zur Einzelaufzeichnungs-,
 Registrierkassen- und Belegerteilungspflicht][3] weitgehend umgesetzt.
 
-Warnung
+Anmerkung
 -------
 
-Die hier zur Verfügung gestellten Prüftools sind nicht geeignet einer
-Registrierkassen-Implementierung ein gesetzeskonformes Funktionieren zu
-bescheinigen. Für die Korrektheit der Prüfergebnisse kann nicht garantiert
-werden. Bei Unklarheiten sollten die offiziellen Prüftools der [A-SIT Plus
-GmbH][4] und des [BMF][5] konsultiert werden.
-
-Weiters, ist kein Teil des vorhandenen Codes geeignet in einer produktiven
-Registrierkassen-Implementierung verwendet zu werden.
+Bei Unklarheiten zu Prüfergebnissen sollte das[BMF][5] konsultiert werden. Der vorhandenen Codes ist derzeit nicht geeignet in einer produktiven Registrierkassen-Implementierung verwendet zu werden.
 
 Dokumentation
 -------------
