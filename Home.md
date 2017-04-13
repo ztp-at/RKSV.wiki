@@ -12,7 +12,7 @@ Registrierkassen- und Belegerteilungspflicht][3] weitgehend umgesetzt.
 Anmerkung
 -------
 
-Bei Unklarheiten zu Prüfergebnissen sollte das [BMF][5] konsultiert werden. Der vorhandenen Codes ist derzeit nicht geeignet in einer produktiven Registrierkassen-Implementierung oder als WebService verwendet zu werden.
+Bei Unklarheiten zu Prüfergebnissen sollte das [BMF][5] konsultiert werden. Der vorhandene Code ist derzeit nicht geeignet in einer produktiven Registrierkassen-Implementierung oder als WebService verwendet zu werden.
 
 Dokumentation
 -------------
