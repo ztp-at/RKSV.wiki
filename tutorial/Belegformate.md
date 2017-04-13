@@ -136,7 +136,7 @@ die Kopfzeile des CSVs und konvertiert zuletzt die einzelnen CSV Belege
 ins QR-Code Format.
 
 Kann ein Beleg nicht konvertiert werden (z.B. weil er in einem ungültigen
-Format abgelegt wurde) terminiert `convert.py` mit einer Fehlermeldung. Die
+Format abgelegt wurde) terminiert `receipt.py` mit einer Fehlermeldung. Die
 restlichen Belege werden nicht mehr konvertiert.
 
 Referenzen
