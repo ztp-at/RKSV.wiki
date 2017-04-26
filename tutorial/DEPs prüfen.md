@@ -48,7 +48,7 @@ angezeigt werden:
 
 Nun kann das DEP in `open_full.json` mit dem Kommando
 
-	./verify.py keyStore tdata/open_store_ini tdata/open_full.json tdata/base64AESKey.txt
+	./verify.py keyStore tdata/open_store.ini tdata/open_full.json tdata/base64AESKey.txt
 
 geprüft werden. Da das DEP (hoffentlich) korrekt ist, gibt das `verify.py`
 Skript `Überprüfung erfolgreich.` aus. Wenn die Überprüfung aus irgendeinem
