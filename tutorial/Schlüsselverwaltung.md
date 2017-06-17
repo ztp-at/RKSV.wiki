@@ -20,6 +20,7 @@ Bei der Prüfung eines kompletten DEPs gibt es zwei Fälle:
   Keys, die zur Signierung von Belegen benutzt wurden, den Prüfskripts
   bekannt sein und die Seriennummern bzw. Key-IDs müssen mit jenen in den
   jeweiligen Belegen übereinstimmen.
+
 Soll die Entwicklung des Umsatzzählers ebenfalls überprüft werden, so muss
 auch der AES Key, den die Kassa zur Verschlüsselung verwendet, bekannt sein.
 
@@ -56,6 +57,7 @@ benutzten Zertifikate und Public Keys enthalten, bereitgestellt:
 * [master_key_store.json](trainingdata/keymat/master_key_store.json):
   Dieser Store ist im A-SIT Plus JSON Format abgelegt und enthält auch den
   AES Key aus [base64AESKey.txt](trainingdata/keymat/base64AESKey.txt).
+
 Sofern nicht anders angegeben, wird in den folgenden Beispielen eine dieser
 beiden Dateien als Key Store verwendet.
 
