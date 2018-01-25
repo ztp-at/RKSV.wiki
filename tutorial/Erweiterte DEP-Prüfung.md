@@ -73,7 +73,7 @@ bereit:
 Wie zuvor gehen wir davon aus, dass alle Dateien im Unterordner `tdata` im
 Repository liegen. Der erste Teil des DEPs kann wie bei einfachen DEPs mit
 
-	./verify.py json tdata/master_key_store.json tdata/dep-export0.json
+	./verify.py tdata/master_key_store.json tdata/dep-export0.json
 
 geprüft werden.
 
@@ -98,7 +98,7 @@ wird ein leerer Zustandsspeicher der Form
 ausgegeben. Wird das erste DEP mit
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json
 
 geprüft, so wird folgender Zustandsspeicher ausgegeben:
 
@@ -138,7 +138,7 @@ Er enthält der letzten bekannten Zustand der geprüften Kassa und alle
 benutzten Belegnummern. Mit der Befehlszeile
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json \
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json \
 	> tdata/state.json
 
 wird der Zustand in `state.json` abgelegt.
@@ -146,7 +146,7 @@ wird der Zustand in `state.json` abgelegt.
 Jetzt kann `dep-export1.json` erfolgreich geprüft werden. Hierfür muss der
 `state continue` Befehl benutzt werden:
 
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export1.json \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export1.json \
 	< tdata/state.json
 
 Das `continue` Schlüsselwort weist das `verify.py` Skript an, die Prüfung
@@ -174,18 +174,15 @@ kann mittels Pipes zwischen den Aufrufen von `verify.py` durchgereicht
 werden:
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export1.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export2.json \
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export2.json \
 	> tdata/state.json
 
 Der finale Zustand in `state.json` kann bei der Prüfung des nächsten DEP
 Abschnitts (sobald vorhanden) verwendet werden. Zu beachten ist, dass bei
 der Prüfung des ersten DEP Teils, der den Startbeleg enthält, nicht das
 `continue` Schlüsselwort verwendet werden darf.
-
-Wie auch schon bei der einfachen DEP Prüfung, kann auch das INI Format für
-den Key Store verwendet werden.
 
 DEP Prüfung im Registrierkassenverbund
 --------------------------------------
@@ -208,9 +205,9 @@ Wiederum davon ausgehend, dass alle relevanten Trainingsdaten in `tdata`
 liegen, können die drei DEPs des Verbunds wie folgt geprüft werden:
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export1.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export2.json
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export2.json
 
 Der vom letzten `verify.py` Aufruf ausgegebene Zustandsspeicher sieht
 folgendermaßen aus:
@@ -247,7 +244,7 @@ zusätzliche Kassa im Verbund geprüft werden. Beispielsweise wird der
 folgende Befehl scheitern, da der Startbeleg der ersten Kassa `verify.py`
 nicht bekannt ist:
 
-	./verify.py json tdata/master_key_store.json tdata/dep-export1.json
+	./verify.py tdata/master_key_store.json tdata/dep-export1.json
 
 Inkrementelle DEP Prüfung im Registrierkassenverbund
 ----------------------------------------------------
@@ -282,15 +279,15 @@ bekannten Kassa im Verbund fort. Damit können alle neun DEPs wie folgt
 geprüft werden:
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export1.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export2.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export3.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export4.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export5.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export6.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export7.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export8.json
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export2.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export3.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export4.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export5.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export6.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export7.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export8.json
 
 Hier wird allerdings davon ausgegangen, dass alle DEP Teile einer Kassa
 vorhanden sind, bevor die nächste Kassa geprüft wird. Es ist aber auch
@@ -300,29 +297,29 @@ kann man zuerst die ersten DEP Teile jeder Kassa prüfen, dann die zweiten und
 zuletzt die dritten:
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export3.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export6.json | \
-	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export1.json | \
-	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export4.json | \
-	./verify.py state 2 json tdata/master_key_store.json tdata/dep-export7.json | \
-	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export2.json | \
-	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export5.json | \
-	./verify.py state 2 json tdata/master_key_store.json tdata/dep-export8.json
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export3.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export6.json | \
+	./verify.py state 0 tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state 1 tdata/master_key_store.json tdata/dep-export4.json | \
+	./verify.py state 2 tdata/master_key_store.json tdata/dep-export7.json | \
+	./verify.py state 0 tdata/master_key_store.json tdata/dep-export2.json | \
+	./verify.py state 1 tdata/master_key_store.json tdata/dep-export5.json | \
+	./verify.py state 2 tdata/master_key_store.json tdata/dep-export8.json
 
 Es können auch zuerst die ersten zwei Kassen geprüft und später die dritte
 hinzugefügt werden:
 
 	./verify.py state | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export0.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export3.json | \
-	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export1.json | \
-	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export4.json | \
-	./verify.py state 0 json tdata/master_key_store.json tdata/dep-export2.json | \
-	./verify.py state 1 json tdata/master_key_store.json tdata/dep-export5.json | \
-	./verify.py state json tdata/master_key_store.json tdata/dep-export6.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export7.json | \
-	./verify.py state continue json tdata/master_key_store.json tdata/dep-export8.json
+	./verify.py state tdata/master_key_store.json tdata/dep-export0.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export3.json | \
+	./verify.py state 0 tdata/master_key_store.json tdata/dep-export1.json | \
+	./verify.py state 1 tdata/master_key_store.json tdata/dep-export4.json | \
+	./verify.py state 0 tdata/master_key_store.json tdata/dep-export2.json | \
+	./verify.py state 1 tdata/master_key_store.json tdata/dep-export5.json | \
+	./verify.py state tdata/master_key_store.json tdata/dep-export6.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export7.json | \
+	./verify.py state continue tdata/master_key_store.json tdata/dep-export8.json
 
 Prinzipiell ist so jede beliebige Reihenfolge möglich, solange die oben
 genannten Einschränkungen beachtet werden.

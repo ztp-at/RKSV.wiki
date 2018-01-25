@@ -13,17 +13,17 @@ Dieses übernimmt zwei Parameter. Der erste ist das Schlüsselwort für das
 gewünschte Eingabeformat, so wie es in
 [Belegformate](https://github.com/prentner/RKSV/wiki/Belegformate)
 definiert wurde. Der zweite Parameter ist der Name der Datei, die den Key
-Store enthält. Dieses Skript akzeptiert nur Key Stores im INI Format.
+Store enthält.
 
 Der Einfachheit halber, wird in diesem Abschnitt der
-[master_key_store.ini](trainingdata/keymat/master_key_store.ini) Key Store
+[master_key_store.json](trainingdata/keymat/master_key_store.json) Key Store
 verwendet. Wir gehen wiederum davon aus, dass die Dateien mit den Belegen
 (jeweils einer pro Zeile) im Unterordner `tdata` des Repositories liegen.
 
 Um beispielsweise eine Liste von QR-Code Belegen zu prüfen, kann folgender
 Befehl verwendet werden:
 
-	./verify_receipt.py qr tdata/master_key_store.ini < tdata/closed.qr
+	./verify_receipt.py qr tdata/master_key_store.json < tdata/closed.qr
 
 Mit den konkreten Trainingsdaten, gibt `verify_receipt.py` folgendes aus:
 
