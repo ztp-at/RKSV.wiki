@@ -145,4 +145,4 @@ Referenzen
 * [Festlegungen des BMF zu Detailfragen der
   Registrierkassensicherheitsverordnung (RKSV)][1]
 
-[1]: https://github.com/a-sit-plus/at-registrierkassen-mustercode/releases/download/1.2-DOK/2016-09-05-Detailfragen-RKSV-V1.2.pdf "Festlegungen des BMF zu Detailfragen der Registrierkassensicherheitsverordnung (RKSV)"
+[1]: https://github.com/BMF-RKSV-Technik/at-registrierkassen-mustercode/releases/download/1.2-DOK/2016-09-05-Detailfragen-RKSV-V1.2.pdf "Festlegungen des BMF zu Detailfragen der Registrierkassensicherheitsverordnung (RKSV)"

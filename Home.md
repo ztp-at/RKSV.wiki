@@ -36,7 +36,7 @@ Referenzen
 * [BMF FinanzOnline][5]
 
 [1]: https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009390&FassungVom=2017-05-01 "Registrierkassensicherheitsverordnung (RKSV)"
-[2]: https://github.com/a-sit-plus/at-registrierkassen-mustercode/releases/download/1.2-DOK/2016-09-05-Detailfragen-RKSV-V1.2.pdf "Festlegungen des BMF zu Detailfragen der RKSV"
+[2]: https://github.com/BMF-RKSV-Technik/at-registrierkassen-mustercode/releases/download/1.2-DOK/2016-09-05-Detailfragen-RKSV-V1.2.pdf "Festlegungen des BMF zu Detailfragen der RKSV"
 [3]: https://findok.bmf.gv.at/findok?execution=e100000s1&dokumentId=4b9801d0-c0c1-4d0a-b3ef-60a20743732f "Erlass zur Einzelaufzeichnungs-, Registrierkassen- und Belegerteilungspflicht"
-[4]: https://github.com/a-sit-plus/at-registrierkassen-mustercode "A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool"
+[4]: https://github.com/BMF-RKSV-Technik/at-registrierkassen-mustercode "A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool"
 [5]: https://finanzonline.bmf.gv.at/ "BMF FinanzOnline"

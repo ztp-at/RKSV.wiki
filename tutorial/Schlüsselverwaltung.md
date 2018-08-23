@@ -61,4 +61,4 @@ Referenzen
 
 * [A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool][1]
 
-[1]: https://github.com/a-sit-plus/at-registrierkassen-mustercode "A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool"
+[1]: https://github.com/BMF-RKSV-Technik/at-registrierkassen-mustercode "A-SIT Plus GmbH Registrierkassen Demo und Verifikationstool"
